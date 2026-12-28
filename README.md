@@ -1,34 +1,34 @@
 # TorrServer MatriX.153: индивидуальный кэш на MikroTik
 
-ARM64-сборка с настройками кэша для каждого торрента и кнопкой **«Скачать полностью и сохранить»**. Основана на официальной MatriX.153. `MatriX.153-cache.2` — экспериментальная пользовательская сборка. Предложение автору: [draft Pull Request #1034](https://github.com/YouROK/TorrServer/pull/1034).
+ARM64-сборка с настройками кэша для каждого торрента и кнопкой **«Скачать полностью и сохранить»**. Основана на официальной MatriX.153. `MatriX.153-cache.3` — экспериментальная пользовательская сборка. Предложение автору: [draft Pull Request #1034](https://github.com/YouROK/TorrServer/pull/1034).
 
 ## Скачать
 
-- [Релиз MatriX.153-cache.2](https://github.com/Skaystk/mikrotik-torrserver-MatriX/releases/tag/MatriX.153-cache.2)
-- [TAR для MikroTik ARM64](https://github.com/Skaystk/mikrotik-torrserver-MatriX/releases/download/MatriX.153-cache.2/torrserver-arm64-153-cache.2-routeros.tar)
-- [Исходники](https://github.com/Skaystk/mikrotik-torrserver-MatriX/releases/download/MatriX.153-cache.2/TorrServer-MatriX.153-cache.2-source.zip) · [ветка с изменениями](https://github.com/Skaystk/TorrServer/tree/feature/per-torrent-cache)
-- [SHA256 всех файлов](https://github.com/Skaystk/mikrotik-torrserver-MatriX/releases/download/MatriX.153-cache.2/SHA256SUMS-cache.2.txt)
+- [Релиз MatriX.153-cache.3](https://github.com/Skaystk/mikrotik-torrserver-MatriX/releases/tag/MatriX.153-cache.3)
+- [TAR для MikroTik ARM64](https://github.com/Skaystk/mikrotik-torrserver-MatriX/releases/download/MatriX.153-cache.3/torrserver-arm64-153-cache.3-routeros.tar)
+- [Исходники](https://github.com/Skaystk/mikrotik-torrserver-MatriX/releases/download/MatriX.153-cache.3/TorrServer-MatriX.153-cache.3-source.zip) · [ветка с изменениями](https://github.com/Skaystk/TorrServer/tree/feature/per-torrent-cache)
+- [SHA256 всех файлов](https://github.com/Skaystk/mikrotik-torrserver-MatriX/releases/download/MatriX.153-cache.3/SHA256SUMS-cache.3.txt)
 - [Предыдущая MatriX.151 для отката](https://github.com/Skaystk/mikrotik-torrserver-MatriX/releases/tag/MatriX.151) · [прежняя инструкция](docs/MATRIx-151.md)
 
-Готовый TAR: **250 958 336 байт**, `linux/arm64`, Docker archive с внешним USTAR и несжатыми слоями. SHA256:
+Готовый TAR: **250 827 264 байт**, `linux/arm64`, Docker archive с внешним USTAR и несжатыми слоями. SHA256:
 
 ```text
-5882f25700ebe24b25a4a62a41663fbde6cfce455e4a8e900d02e173bbec4282
+92767d6eac484d4c1dba7fed93796e6eb14df63abc17110327707d420f9c3860
 ```
 
-Windows: `Get-FileHash .\torrserver-arm64-153-cache.2-routeros.tar -Algorithm SHA256`.
-macOS: `shasum -a 256 torrserver-arm64-153-cache.2-routeros.tar`.
+Windows: `Get-FileHash .\torrserver-arm64-153-cache.3-routeros.tar -Algorithm SHA256`.
+macOS: `shasum -a 256 torrserver-arm64-153-cache.3-routeros.tar`.
 В образе нет пользовательских настроек, фильмов и логов. Лицензия GPL-3.0, исходники и LICENSE прилагаются. Это не официальный релиз YouROK.
 
 ## Как применить параметры
 
-«Инфо» торрента → «Кэш этого торрента» → введите значения → **«Сохранить настройки торрента»**. В cache.2 появится подтверждение успеха. Крестик закрывает окно без сохранения; после сохранения и повторного открытия значения останутся.
+«Инфо» торрента → «Кэш этого торрента» → введите значения → **«Сохранить настройки торрента»**. В cache.3 появится подтверждение успеха. Крестик закрывает окно без сохранения; после сохранения и повторного открытия значения останутся.
 
-Пустые поля наследуют **текущие общие настройки**, а не заводские. Можно переопределить только одно поле. Для возврата к общей настройке очистите поле и сохраните. `70000` МиБ = 73 400 320 000 байт ≈ 68,36 ГиБ; место не выделяется заранее.
+Пустые поля наследуют **текущие общие настройки**, а не заводские. Можно переопределить только одно поле. Для возврата к общей настройке очистите поле и сохраните. Кнопка **«Использовать общие настройки»** сразу сбрасывает все три поля после подтверждения сервера; защита и состояние загрузки сохраняются. `70000` МиБ = 73 400 320 000 байт ≈ 68,36 ГиБ; место не выделяется заранее.
 
 **«Скачать полностью и сохранить»** загружает все файлы раздачи на диск, включая все серии. Требуются дисковое хранение и свободное место. Сохранённые данные могут превышать обычный лимит кэша; уменьшение общего кэша и перезапуск их не удаляют. Пауза сохраняет скачанное. Пустые поля не снимают защиту: для этого есть «Вернуть в обычный кэш» с подтверждением.
 
-В cache.2 исправлен слабый контраст кнопки сохранения и добавлены подсказка и сообщение об успехе. [Подробное описание полей, предзагрузки и ограничений](docs/CACHE-SETTINGS.md).
+В cache.3 исправлен механизм полной фоновой загрузки: все файлы запрашиваются через приоритеты торрент-движка, без последовательного перечитывания сохранённого начала файла. Пауза больше не ждёт недоступную часть от пира. После «Скачать полностью и сохранить» дополнительно нажимать предзагрузку или заполнение кэша не требуется. Сохранены контрастная кнопка сохранения, подсказка и сообщение об успехе из cache.2. [Подробное описание полей, предзагрузки и ограничений](docs/CACHE-SETTINGS.md).
 
 ## RouterOS: постоянные данные
 
@@ -57,7 +57,7 @@ macOS: `shasum -a 256 torrserver-arm64-153-cache.2-routeros.tar`.
 3. Загрузите TAR в `usb1`. Имя `TorrServer-MatriX` должно быть свободно; корень ниже должен быть **новым незанятым** каталогом. Для отдельных копий данных подставьте их mountlists:
 
 ```routeros
-/container add name=TorrServer-MatriX file=usb1/torrserver-arm64-153-cache.2-routeros.tar interface=veth1 root-dir=/usb1/containers/ts-MatriX-153-cache-2 mountlists=conf,log,torr,tmp envlists=tsPersistent logging=yes start-on-boot=no
+/container add name=TorrServer-MatriX file=usb1/torrserver-arm64-153-cache.3-routeros.tar interface=veth1 root-dir=/usb1/containers/ts-MatriX-153-cache-2 mountlists=conf,log,torr,tmp envlists=tsPersistent logging=yes start-on-boot=no
 ```
 
 4. Дождитесь завершения импорта и `STOPPED`, затем `/container start [find where name="TorrServer-MatriX"]`. Откройте `http://172.17.0.2:8090`, полностью обновите страницу; проверьте версию, настройки, список торрентов, свободное место и воспроизведение. Включите дисковое хранение перед первой полной загрузкой.
@@ -96,8 +96,8 @@ skopeo copy --override-os linux --override-arch arm64 --override-variant v8 --fo
 ```powershell
 git clone --branch feature/per-torrent-cache https://github.com/Skaystk/TorrServer.git
 cd TorrServer
-docker buildx build --platform linux/arm64 --build-arg VERSION=MatriX.153-cache.2 --load -t local/torrserver:MatriX.153-cache.2 .
-docker image save --output torrserver-arm64-153-cache.2.tar local/torrserver:MatriX.153-cache.2
+docker buildx build --platform linux/arm64 --build-arg VERSION=MatriX.153-cache.3 --load -t local/torrserver:MatriX.153-cache.3 .
+docker image save --output torrserver-arm64-153-cache.3.tar local/torrserver:MatriX.153-cache.3
 ```
 
 Используйте `image save`/Docker archive, а не `docker export`. Формат TAR зависит от инструмента. На RouterOS 7.25.3 один вариант со сжатыми слоями дал `failed to load next entry`; опубликованный `-routeros.tar` использует USTAR и несжатые слои. Вариант cache.1 в этом формате успешно импортировался на роутере. Самостоятельный архив проверяйте в новом корне, сохраняя старый контейнер; его SHA256 может отличаться.
@@ -116,12 +116,14 @@ find /tmp -type f -mtime +29 -print
 
 ## Проверки и диагностика
 
-На cache.1: hAP ax³ / RouterOS 7.25.3, фильм 21 996 469 876 байт, сохранение, уменьшение общего кэша до 2 ГиБ, перезапуск; размеры/пути всех 1 312 блоков и SHA256 трёх фрагментов по 1 МиБ совпали. Полный просмотр и пересчёт всех байтов не выполнялись. Для cache.2 собраны новый интерфейс и ARM64-бинарник, прошли тесты интерфейса и ESLint; повторная установка cache.2 на роутер ещё не выполнена. Linux race-тесты, заполненный диск и большие многофайловые раздачи ещё требуют проверки.
+На cache.1: hAP ax³ / RouterOS 7.25.3, сохранение фильма, уменьшение общего кэша до 2 ГиБ и перезапуск; размеры/пути 1 312 блоков и SHA256 трёх фрагментов по 1 МиБ совпали. На cache.3 подтверждены продолжение ранее остановившейся полной загрузки и пауза с возобновлением без потери защиты. Это не проверка завершения всей большой раздачи. Прошли тесты движка, хранилища, API, настроек кэша, четыре теста интерфейса, ESLint и production-сборка. ARM64-бинарник cache.3 собран Go 1.27.1. Linux race-тесты, заполненный диск и большие многофайловые раздачи ещё требуют проверки; в полном наборе settings на Windows есть отдельный известный сбой теста Unix-прав записи WAF.
 
 | Симптом | Что проверить |
 | --- | --- |
-| Поля исчезли после крестика | Нажата ли кнопка сохранения; в cache.2 есть подтверждение |
-| Кнопка выглядит неактивной в cache.1 | Слабый контраст; при корректных полях она нажимается. Исправлено в cache.2 |
+| Поля исчезли после крестика | Нажата ли кнопка сохранения; в cache.3 есть подтверждение |
+| Кнопка выглядит неактивной в cache.1 | Слабый контраст; при корректных полях она нажимается. Исправлено начиная с cache.2 |
+| Полная загрузка стоит или пауза не завершается в cache.1/cache.2 | Обновиться до cache.3; проверить сидов, свободное место, статус и реальный рост счётчика |
+| Нужны общие настройки вместо индивидуальных | Очистить поля и сохранить либо нажать «Использовать общие настройки» |
 | `is a directory` для лога | TS_LOG_PATH, mount `log`, envlists |
 | Ошибка импорта | Docker archive, ARM64, полноту TAR, место, отдельный tmpdir и новый root-dir |
 | `exec format error` | Платформа `linux/arm64` |
